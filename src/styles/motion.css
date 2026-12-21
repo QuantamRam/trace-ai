@@ -1,0 +1,731 @@
+/* ==================== TRACE AI MOTION & SAAS ENHANCEMENTS ==================== */
+
+/* Keyframes (GPU-composited transform & opacity only) */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes msgRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes glowBreathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+    transform: translateY(-94%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-100%) scale(1);
+  }
+}
+
+@keyframes tooltipInBottom {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+
+@keyframes statusDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.88); }
+}
+
+@keyframes thinkingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes trayRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* View & message choreography */
+.view-animate {
+  animation: viewEnter 300ms var(--ease-out) both;
+}
+
+.message-enter {
+  animation: msgRise 280ms var(--ease-out) both;
+}
+
+.empty-state-wrapper .hero-orb {
+  animation: heroPop 480ms var(--ease-out-expo) both, orbFloat 5.4s ease-in-out 500ms infinite;
+}
+
+.empty-state-wrapper .empty-ambient-glow {
+  animation: glowBreathe 8s ease-in-out infinite;
+}
+
+.empty-state-wrapper .empty-hero-text {
+  animation: heroPop 460ms var(--ease-out-expo) 60ms both;
+}
+
+.empty-state-wrapper .prompt-chip-grid .prompt-chip {
+  animation: heroPop 420ms var(--ease-out) both;
+}
+.empty-state-wrapper .prompt-chip-grid .prompt-chip:nth-child(1) { animation-delay: 110ms; }
+.empty-state-wrapper .prompt-chip-grid .prompt-chip:nth-child(2) { animation-delay: 145ms; }
+.empty-state-wrapper .prompt-chip-grid .prompt-chip:nth-child(3) { animation-delay: 180ms; }
+.empty-state-wrapper .prompt-chip-grid .prompt-chip:nth-child(4) { animation-delay: 215ms; }
+.empty-state-wrapper .prompt-chip-grid .prompt-chip:nth-child(5) { animation-delay: 250ms; }
+.empty-state-wrapper .prompt-chip-grid .prompt-chip:nth-child(6) { animation-delay: 285ms; }
+
+.empty-state-wrapper .composer-area {
+  animation: heroPop 460ms var(--ease-out-expo) 200ms both;
+}
+
+/* Tactile button & control press feedback */
+.btn-pill,
+.icon-btn,
+.nav-tab,
+.prompt-chip,
+.citation-badge,
+.abstain-chip,
+.composer-pill,
+.send-btn,
+.scope-pill,
+.viewer-mode-btn,
+.account-pill,
+.conv-tab {
+  transition: transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn-pill:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.prompt-chip:active:not(:disabled),
+.citation-badge:active:not(:disabled),
+.abstain-chip:active:not(:disabled),
+.composer-pill:active:not(:disabled),
+.send-btn:active:not(:disabled),
+.account-pill:active:not(:disabled),
+.conv-tab:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+/* Smoother sidebar collapse */
+.sidebar {
+  transition: width 260ms var(--ease-drawer), min-width 260ms var(--ease-drawer), padding 260ms var(--ease-drawer);
+}
+
+/* Smooth toggle switch */
+.toggle-switch {
+  transition: background-color 220ms var(--ease-in-out);
+}
+.toggle-switch::after {
+  transition: transform 220ms var(--ease-drawer);
+}
+
+/* Tooltip animation */
+.citation-tooltip.pos-top {
+  animation: tooltipIn 160ms var(--ease-out) both;
+}
+.citation-tooltip.pos-bottom {
+  animation: tooltipInBottom 160ms var(--ease-out) both;
+}
+
+/* Modal & Dropdown animations */
+.modal-backdrop {
+  animation: modalBackdropIn 180ms var(--ease-out) both;
+}
+.modal-card {
+  animation: modalCardIn 240ms var(--ease-out-expo) both;
+}
+.trace-drawer {
+  animation: drawerExpand 200ms var(--ease-out) both;
+}
+.viewer-docked-tray {
+  animation: trayRise 200ms var(--ease-out) both;
+}
+
+/* Quick search command palette (snappy per keyboard-action rule) */
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 13, 13, 0.34);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  z-index: 1100;
+}
+.palette-card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-tooltip);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.palette-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.palette-input::placeholder {
+  color: var(--text-placeholder);
+}
+.palette-results {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.palette-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  padding: 8px 10px 4px;
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  text-align: left;
+  transition: background-color 120ms var(--ease-out);
+}
+.palette-item:hover,
+.palette-item.active {
+  background: var(--surface-hover);
+}
+.palette-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.palette-item-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-item-sub {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-kbd {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+/* Conversation Tabs Strip (from Agentra chat.png!) */
+.conv-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--bg-canvas);
+  max-width: 520px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.conv-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+.conv-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  max-width: 155px;
+}
+.conv-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.conv-tab:hover {
+  color: var(--text-primary);
+}
+.conv-tab.active {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+.conv-tab-add {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.conv-tab-add:hover {
+  background: var(--surface-pressed);
+  color: var(--text-primary);
+}
+
+/* Account Profile Pill & Dropdown (from Agentra empty.png / chat.png!) */
+.account-wrap {
+  position: relative;
+}
+.account-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 3px;
+  border-radius: var(--radius-full);
+  background: var(--bg-canvas);
+  height: 34px;
+}
+.account-pill:hover {
+  background: var(--surface-pressed);
+}
+.avatar-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--ai-gradient);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.avatar-circle.lg {
+  width: 68px;
+  height: 68px;
+  font-size: 22px;
+  box-shadow: 0 10px 26px rgba(107, 69, 255, 0.24);
+}
+.account-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-tooltip);
+  padding: 6px;
+  z-index: 950;
+  transform-origin: top right;
+  animation: dropdownIn 170ms var(--ease-out) both;
+}
+.account-menu-header {
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 4px;
+}
+.account-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background-color 120ms var(--ease-out);
+}
+.account-menu-item:hover {
+  background: var(--surface-hover);
+}
+.account-menu-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Shimmer Progress Bar for Live Indexing */
+.progress-fill.shimmer {
+  background: linear-gradient(90deg, #4f46e5 0%, #8b5cf6 40%, #c4b5fd 55%, #4f46e5 100%);
+  background-size: 220% 100%;
+  animation: shimmerSweep 1.5s linear infinite;
+}
+
+/* Live pulsing status dot */
+.closed-book-dot {
+  animation: statusDotPulse 2.8s ease-in-out infinite;
+}
+
+/* Thinking dots during retrieval/generation */
+.thinking-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+.thinking-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ai-accent);
+  animation: thinkingDot 1.1s ease-in-out infinite;
+}
+.thinking-dots span:nth-child(2) { animation-delay: 0.15s; }
+.thinking-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Friendly match strength bar inside Sources Used drawer */
+.match-meter {
+  width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.match-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ai-gradient);
+}
+
+/* Attached Knowledge File Card (matching Agentra docs.png!) */
+.knowledge-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.knowledge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.knowledge-chip:hover {
+  border-color: var(--ai-accent-border);
+  background: var(--bg-panel);
+}
+.knowledge-chip-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--bg-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ai-accent);
+}
+
+/* Sidebar folder group pills */
+.folder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+.folder-row:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+.folder-row.active {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* Single-line safe badge inside Not Found card */
+.safe-pill-inline {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--status-success-subtle);
+  color: var(--status-success);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Profile card in Settings (matches Agentra settings.png!) */
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-2xl);
+  margin-bottom: 18px;
+}
+.profile-card-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.plan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+.plan-chip.pro {
+  background: var(--ai-accent-subtle);
+  color: var(--ai-accent);
+}
+
+/* Dark-mode crisp disclaimer contrast (fixes QA nit!) */
+[data-theme='dark'] .composer-disclaimer {
+  color: #9e9eae;
+  position: relative;
+  z-index: 3;
+}
+[data-theme='dark'] .composer-outer {
+  box-shadow: 0 0 0 1px rgba(139, 107, 255, 0.24), 0 8px 22px rgba(124, 68, 251, 0.14);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Search & filter toolbar in Documents view (matching connectors.png) */
+.docs-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.search-pill-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+  min-width: 240px;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.search-pill-input:focus-within {
+  border-color: var(--ai-accent);
+  background: var(--bg-panel);
+}
+.search-pill-input input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  width: 100%;
+  color: var(--text-primary);
+}
+.search-pill-input input::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* Plan comparison cards in Settings > Plan & Usage */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.plan-card {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  padding: 20px;
+  background: var(--bg-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plan-card.current {
+  border-color: var(--ai-accent-border);
+  background: var(--bg-panel);
+  box-shadow: 0 8px 24px rgba(107, 69, 255, 0.08);
+}
+.plan-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.plan-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Header strip for optional advanced safety view */
+.xml-header-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: var(--code-header);
+  color: var(--code-text);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+.xml-header-strip + .xml-preview-box {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding-top: 10px;
+}

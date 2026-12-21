@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-server
+.env
+.netlify
+server/data
+*.log
+.DS_Store
+Thumbs.db
